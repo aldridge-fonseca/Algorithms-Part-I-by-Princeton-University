@@ -1,0 +1,4 @@
+# Local build output and downloaded course library
+/build/
+/lib/algs4.jar
+*.class
