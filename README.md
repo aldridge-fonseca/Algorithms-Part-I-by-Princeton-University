@@ -65,7 +65,3 @@ It prints two of the input words in random order.
 ## Contributing
 
 This repository is preserved for reference and is not actively maintained. Issues or pull requests may not be reviewed.
-
-## License
-
-[MIT](LICENSE). Any course-provided prompts, data, library code, or third-party material remain subject to their original terms.
