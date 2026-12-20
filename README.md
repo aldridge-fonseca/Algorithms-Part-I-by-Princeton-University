@@ -53,6 +53,16 @@ printf 'alpha beta gamma\n' | java -cp build/deques:lib/algs4.jar Permutation 2
 
 It prints two of the input words in random order.
 
+## Known issues
+
+The code here is kept exactly as it was submitted. These bugs were found during a 2026 review and deliberately **not** fixed in the archived code:
+
+- `Board.neighbors()` in Assignment 4 computes moves from the loop's direction index instead of the blank tile's position, so it can produce the wrong neighbor boards.
+- The `Solver` priority queue scores each candidate board with the current board's Manhattan distance instead of its own, so A* may not explore boards in true priority order.
+- Calling `Solver.solution()` more than once returns an empty or partial sequence because the first call consumes the saved path.
+
+Tested fixes are preserved, unmerged, on the [`fix/puzzle-neighbors-and-solution`](https://github.com/aldridge-fonseca/Algorithms-Part-I-by-Princeton-University/tree/fix/puzzle-neighbors-and-solution) branch ([pull request #2](https://github.com/aldridge-fonseca/Algorithms-Part-I-by-Princeton-University/pull/2)), if you ever need working versions.
+
 ## Limitations
 
 - There is no project build system or automated test suite; commands above compile the assignment files directly.
