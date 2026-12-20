@@ -6,7 +6,7 @@ Archived Java coursework implementations for union-find/percolation, deques, col
 
 ## Overview
 
-This repository contains coursework code committed in 2018–2019 while working through Princeton University's Algorithms, Part I materials. It is a learning archive rather than a reusable library or production application. The code depends on Princeton's `algs4` course library and is preserved as originally written.
+This repository contains coursework code committed in 2018–2019 while working through Princeton University's Algorithms, Part I materials. It is a learning archive rather than a reusable library or production application. The code depends on Princeton's `algs4` course library. The 8-puzzle solver includes later fixes to legal moves, search priority and repeated solution reads.
 
 Course background: [Algorithms, Part I](https://www.coursera.org/learn/algorithms-part1) and the [Princeton Algorithms course library](https://algs4.cs.princeton.edu/).
 
@@ -53,9 +53,18 @@ printf 'alpha beta gamma\n' | java -cp build/deques:lib/algs4.jar Permutation 2
 
 It prints two of the input words in random order.
 
+## 8-puzzle regression check
+
+After compiling the code above, run the following commands. The check exits silently on success.
+
+```bash
+javac -cp build/puzzle:lib/algs4.jar -d build/puzzle tests/PuzzleRegression.java
+java -cp build/puzzle:lib/algs4.jar PuzzleRegression
+```
+
 ## Limitations
 
-- There is no project build system or automated test suite; commands above compile the assignment files directly.
+- There is no project build system.
 - The Princeton `algs4` library is required but not vendored into this repository.
 - Graphical clients using `StdDraw` require a display and were not part of the verification above.
 - No input data files for the collinear-points or 8-puzzle clients are included.

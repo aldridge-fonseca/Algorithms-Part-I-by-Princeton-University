@@ -20,7 +20,7 @@ public class Solver {
 
         public int compareTo(Change change) {
             int manhattan1 = this.board.manhattan();
-            int manhattan2 = this.board.manhattan();
+            int manhattan2 = change.board.manhattan();
             int numChanges1 = this.totalNumberOfChanges;
             int numChanges2 = change.totalNumberOfChanges;
             int priority = manhattan1 + numChanges1 - manhattan2 - numChanges2;
@@ -66,9 +66,8 @@ public class Solver {
         if (!isSolvable()) return null;
 
         Stack<Board> moves = new Stack<Board>();
-        while (lastChange != null) {
-            moves.push(lastChange.board);
-            lastChange = lastChange.previous;
+        for (Change step = lastChange; step != null; step = step.previous) {
+            moves.push(step.board);
         }
 
         return moves;

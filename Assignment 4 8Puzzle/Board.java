@@ -109,8 +109,8 @@ public class Board {
             int[] blocksCopy;
             for (int c = 0; c < changes.length; c++) {
                 blocksCopy = blocks.clone();
-                int row = getrow(c) + changes[c][0];
-                int col = getcol(c) + changes[c][1];
+                int row = getrow(i) + changes[c][0];
+                int col = getcol(i) + changes[c][1];
                 // if change is a valid one we can exchange the elements in blocks
                 if (checkRowCol(row, col)) { // exchg element at i with element at new row,col
                     int temp = blocksCopy[i];
